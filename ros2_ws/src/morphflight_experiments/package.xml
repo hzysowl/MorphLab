@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>morphflight_experiments</name>
+  <version>0.1.0</version>
+  <description>MorphFlight experiment launch and config</description>
+  <maintainer email="dev@morphflight.local">MorphFlightLab</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>morphflight_bridge</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

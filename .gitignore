@@ -1,0 +1,43 @@
+# Build artifacts
+build/
+install/
+log/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+backends/mujoco/build/
+core/build/
+**/build/
+**/install/
+
+# Compiled
+*.o
+*.so
+*.a
+*.pyd
+*.dll
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# ROS logs / bags
+logs/
+*.bag
+*.mcap
+*.db3
+*.db3-shm
+*.db3-wal
+
+# IDE
+.vscode/
+.idea/
+compile_commands.json
+.cache/
+
+# Editor temp
+*.swp
+*~
+.DS_Store

@@ -1,0 +1,27 @@
+# Experiment 001: Vector-Thrust Pendulum Step Response
+# 目标：观察 alpha_cmd 阶跃序列下的 alpha_actual / theta / Fx / Fz 响应
+
+name: exp001_step_response
+description: Step sequence in tilt command, fixed thrust.
+
+parameters:
+  servo_tau: 0.05        # [s] 舵机一阶时间常数
+  physics_dt: 0.001      # [s] 物理步长
+  publish_rate_hz: 100   # 状态发布频率
+  duration_s: 6.0        # 总时长
+
+# 按时间顺序执行的命令序列
+# (t_seconds, thrust_cmd [N], tilt_cmd [rad])
+sequence:
+  - [0.0, 20.0,  0.0]
+  - [1.0, 20.0,  0.2]
+  - [2.0, 20.0, -0.2]
+  - [3.0, 20.0,  0.0]
+  - [4.0, 10.0,  0.1]
+  - [5.0,  0.0,  0.0]
+
+record:
+  topics:
+    - /morphflight/vector_pendulum/state
+    - /morphflight/vector_pendulum/command
+  output_dir: ~/MorphFlightLab/logs/exp001

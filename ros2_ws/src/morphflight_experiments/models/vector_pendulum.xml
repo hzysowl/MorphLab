@@ -1,0 +1,15 @@
+<mujoco model="vector_thrust_pendulum">
+  <compiler angle="radian"/>
+  <option timestep="0.001" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <body name="pendulum" pos="0 0 0">
+      <joint name="hinge" type="hinge" axis="0 1 0" pos="0 0 0" damping="0.01"/>
+      <geom name="rod" type="capsule"
+            fromto="0 0 0 0 0 -0.5"
+            size="0.02"
+            mass="1.0"/>
+      <site name="tip" pos="0 0 -0.5" size="0.005"/>
+    </body>
+  </worldbody>
+</mujoco>
