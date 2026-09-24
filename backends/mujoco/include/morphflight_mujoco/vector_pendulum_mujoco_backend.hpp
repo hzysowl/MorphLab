@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <string>
+#include <utility>
 
 #include "morphflight/physics_backend.hpp"
 
@@ -36,6 +37,9 @@ public:
 
     /// Test-only accessor: current servo angle.
     Scalar getTiltAngle() const { return tilt_actual_; }
+
+    /// Joint limits [rad]. returns (lower, upper).
+    std::pair<Scalar, Scalar> getJointLimit() const;
 
     /// Pure function: decompose thrust T at tilt angle alpha into Fx, Fz.
     /// Exposed for unit testing.

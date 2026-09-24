@@ -100,3 +100,13 @@ MorphologyState VectorPendulumMujocoBackend::getMorphologyState() const {
 }
 
 }  // namespace morphflight
+
+namespace morphflight {
+
+std::pair<Scalar, Scalar>
+VectorPendulumMujocoBackend::getJointLimit() const {
+    // joint 0 => range at indices 0 and 1
+    return {model_->jnt_range[0], model_->jnt_range[1]};
+}
+
+}  // namespace morphflight

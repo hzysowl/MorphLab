@@ -97,3 +97,49 @@ TEST(ForceDecompositionTest, HalfPiAlphaIsAllHorizontal) {
     EXPECT_NEAR(Fx, 10.0, 1e-9);
     EXPECT_NEAR(Fz, 0.0,  1e-9);
 }
+
+// ---- Step 6 additions ----
+
+TEST_F(VectorPendulumBackendTest, JointLimitIsPlusMinus90Deg) {
+    auto lim = backend_->getJointLimit();
+    EXPECT_NEAR(lim.first,  -1.5708, 1e-4);
+    EXPECT_NEAR(lim.second,  1.5708, 1e-4);
+}
+
+TEST_F(VectorPendulumBackendTest, PendulumCannotExceedLimit) {
+    ActuatorCommand cmd;
+    cmd.thrust_cmd = 50.0;
+    cmd.tilt_cmd   = 0.5;
+    backend_->setActuatorCommand(cmd);
+        Scalar max_abs = 0.0;
+    for (int i = 0; i < 5000; ++i) {
+        backend_->step(0.001);
+        const Scalar a = backend_->getMorphologyState().pendulum_angle;
+        if (std::abs(a) > max_abs) max_abs = std::abs(a);
+    }
+    const Scalar final_a = backend_->getMorphologyState().pendulum_angle;
+
+    // Steady-state: soft constraint keeps the joint near the limit.
+    EXPECT_LE(std::abs(final_a), 1.5708 + 0.05);
+
+    // Transient: strong thrust causes some penetration, but bounded.
+    EXPECT_LT(max_abs, 1.5708 + 0.20);
+}
+
+TEST_F(VectorPendulumBackendTest, ZeroThrustWithDampingDecays) {
+    ActuatorCommand kick;
+    kick.thrust_cmd = 30.0;
+    kick.tilt_cmd   = 0.4;
+    backend_->setActuatorCommand(kick);
+    for (int i = 0; i < 300; ++i) backend_->step(0.001);
+
+    ActuatorCommand idle;
+    idle.thrust_cmd = 0.0;
+    idle.tilt_cmd   = 0.0;
+    backend_->setActuatorCommand(idle);
+
+    auto e0 = std::abs(backend_->getMorphologyState().pendulum_angular_velocity);
+    for (int i = 0; i < 3000; ++i) backend_->step(0.001);
+    auto e1 = std::abs(backend_->getMorphologyState().pendulum_angular_velocity);
+    EXPECT_LT(e1, e0);
+}
