@@ -32,6 +32,7 @@ add_executable(morphflight_core_tests
     tests/test_types.cpp
     tests/test_coordinate_convention.cpp
     tests/test_backend_interface.cpp
+    tests/test_lqr_controller.cpp
 )
 
 target_link_libraries(morphflight_core_tests
