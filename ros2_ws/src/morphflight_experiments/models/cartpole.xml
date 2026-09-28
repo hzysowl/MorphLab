@@ -1,0 +1,31 @@
+<mujoco model="cartpole">
+  <compiler angle="radian"/>
+  <option timestep="0.005" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <body name="cart" pos="0 0 0">
+      <joint name="slider" type="slide" axis="1 0 0" damping="0.01"/>
+      <geom name="cart_geom" type="box" size="0.1 0.05 0.05"
+            mass="1.0" rgba="0.4 0.6 0.9 1"/>
+
+      <body name="pole" pos="0 0 0">
+        <joint name="hinge" type="hinge" axis="0 1 0" damping="0.01"/>
+        <geom name="pole_geom" type="capsule"
+              fromto="0 0 0 0 0 1.0" size="0.02"
+              mass="0.1" rgba="0.9 0.4 0.4 1"/>
+        <site name="pole_tip" pos="0 0 1.0" size="0.005"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor joint="slider" ctrlrange="-50 50"/>
+  </actuator>
+
+  <sensor>
+    <jointpos joint="slider" name="cart_x_sensor"/>
+    <jointvel joint="slider" name="cart_x_dot_sensor"/>
+    <jointpos joint="hinge"  name="theta_sensor"/>
+    <jointvel joint="hinge"  name="theta_dot_sensor"/>
+  </sensor>
+</mujoco>

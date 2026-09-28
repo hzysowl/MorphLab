@@ -9,8 +9,9 @@
 namespace morphflight {
 
 VectorPendulumMujocoBackend::VectorPendulumMujocoBackend(
-    const std::string& mjcf_path, Scalar servo_tau)
-    : mjcf_path_(mjcf_path), servo_tau_(servo_tau) {
+    const std::string& mjcf_path, Scalar servo_tau, Scalar initial_theta)
+    : mjcf_path_(mjcf_path), servo_tau_(servo_tau),
+      initial_theta_(initial_theta) {
 
     char error[1024] = {0};
     model_ = mj_loadXML(mjcf_path_.c_str(), nullptr, error, sizeof(error));
@@ -33,6 +34,7 @@ VectorPendulumMujocoBackend::~VectorPendulumMujocoBackend() {
 
 void VectorPendulumMujocoBackend::reset() {
     mj_resetData(model_, data_);
+    data_->qpos[0] = initial_theta_;
     tilt_actual_ = 0.0;
     last_cmd_ = ActuatorCommand{};
     mj_forward(model_, data_);

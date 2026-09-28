@@ -1,0 +1,4 @@
+cartpole_node:
+  ros__parameters:
+    physics_dt: 0.005
+    initial_theta: 0.2

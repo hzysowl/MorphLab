@@ -10,6 +10,7 @@ VectorPendulumNode::VectorPendulumNode()
     declare_parameter("mjcf_path", "");
     declare_parameter("servo_tau", 0.05);
     declare_parameter("physics_dt", 0.001);
+    declare_parameter("initial_theta", 0.0);
 
     servo_tau_ = get_parameter("servo_tau").as_double();
     physics_dt_ = get_parameter("physics_dt").as_double();
@@ -20,8 +21,10 @@ VectorPendulumNode::VectorPendulumNode()
                + "/models/vector_pendulum.xml";
     }
 
+    const double initial_theta = get_parameter("initial_theta").as_double();
     backend_ = std::make_unique<morphflight::VectorPendulumMujocoBackend>(
-        mjcf, servo_tau_);
+        mjcf, servo_tau_, initial_theta);
+    RCLCPP_INFO(get_logger(), "Initial pendulum angle: %.4f rad", initial_theta);
 
     state_pub_ = create_publisher<morphflight_msgs::msg::VectorPendulumState>(
         "/morphflight/vector_pendulum/state", 10);
@@ -69,7 +72,14 @@ void VectorPendulumNode::publishState() {
 }
 
 void VectorPendulumNode::physicsTick() {
-
+    static int diag_counter = 0;
+    if (++diag_counter % 1000 == 0) {
+        auto m = backend_->getMorphologyState();
+        RCLCPP_INFO_THROTTLE(get_logger(), *get_clock(), 1000,
+            "sim_t=%.3f theta=%.6f theta_dot=%.6e tilt_cmd=%.4f tilt_act=%.4f",
+            m.stamp / 1e9, m.pendulum_angle, m.pendulum_angular_velocity,
+            last_cmd_.tilt_cmd, backend_->getTiltAngle());
+    }
     //backend_->setActuatorCommand(last_cmd_);
     //backend_->step(physics_dt_);
 

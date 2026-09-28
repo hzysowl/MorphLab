@@ -1,5 +1,5 @@
 vector_pendulum_node:
   ros__parameters:
-    servo_tau: 0.05      # [s] 舵机一阶时间常数
-    physics_dt: 0.001    # [s] 物理步长
-    # mjcf_path 留空 → 自动查找 morphflight_experiments/models/vector_pendulum.xml
+    servo_tau: 0.05
+    physics_dt: 0.001
+    initial_theta: 0.3

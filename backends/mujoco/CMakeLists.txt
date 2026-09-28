@@ -28,7 +28,8 @@ message(STATUS "MuJoCo library: ${MUJOCO_LIBRARY}")
 
 # ---- Backend library ----
 add_library(morphflight_mujoco_backend STATIC
-    src/vector_pendulum_mujoco_backend.cpp)
+    src/vector_pendulum_mujoco_backend.cpp
+    src/cartpole_mujoco_backend.cpp)
 
 target_include_directories(morphflight_mujoco_backend PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -52,7 +53,8 @@ if(MORPHFLIGHT_MUJOCO_BUILD_TESTS)
     find_package(GTest REQUIRED)
 
     add_executable(morphflight_mujoco_backend_tests
-        tests/test_vector_pendulum_backend.cpp)
+        tests/test_vector_pendulum_backend.cpp
+        tests/test_cartpole_backend.cpp)
     target_link_libraries(morphflight_mujoco_backend_tests
         PRIVATE morphflight_mujoco_backend GTest::gtest_main)
 

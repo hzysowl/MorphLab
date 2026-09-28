@@ -24,7 +24,8 @@ namespace morphflight {
 class VectorPendulumMujocoBackend : public PhysicsBackend {
 public:
     VectorPendulumMujocoBackend(const std::string& mjcf_path,
-                                 Scalar servo_tau = 0.05);
+                                 Scalar servo_tau = 0.05,
+                                 Scalar initial_theta = 0.0);
     ~VectorPendulumMujocoBackend() override;
 
     void reset() override;
@@ -54,6 +55,7 @@ private:
     std::string mjcf_path_;
 
     Scalar servo_tau_{0.05};
+    Scalar initial_theta_{0.0};
     Scalar tilt_actual_{0.0};
 
     ActuatorCommand last_cmd_{};
