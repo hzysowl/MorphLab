@@ -2,3 +2,5 @@ cartpole_node:
   ros__parameters:
     physics_dt: 0.005
     initial_theta: 0.2
+    noise_std_theta: 0.05
+    noise_std_theta_dot: 0.20

@@ -10,9 +10,13 @@ CartPoleNode::CartPoleNode() : Node("cartpole_node") {
     declare_parameter("mjcf_path", "");
     declare_parameter("initial_theta", 0.2);
     declare_parameter("physics_dt", 0.005);
+    declare_parameter("noise_std_theta", 0.0);
+    declare_parameter("noise_std_theta_dot", 0.0);
 
     initial_theta_ = get_parameter("initial_theta").as_double();
     physics_dt_    = get_parameter("physics_dt").as_double();
+    noise_std_theta_     = get_parameter("noise_std_theta").as_double();
+    noise_std_theta_dot_ = get_parameter("noise_std_theta_dot").as_double();
 
     std::string mjcf = get_parameter("mjcf_path").as_string();
     if (mjcf.empty()) {
@@ -40,6 +44,8 @@ CartPoleNode::CartPoleNode() : Node("cartpole_node") {
     RCLCPP_INFO(get_logger(),
         "LQR K = [%.2f, %.2f, %.2f, %.2f]",
         K_[0], K_[1], K_[2], K_[3]);
+    RCLCPP_INFO(get_logger(), "Sensor noise: theta=%.4f, theta_dot=%.4f",
+        noise_std_theta_, noise_std_theta_dot_);        
 }
 
 void CartPoleNode::physicsTick() {
@@ -47,9 +53,13 @@ void CartPoleNode::physicsTick() {
     auto s = backend_->getRobotState();
     auto m = backend_->getMorphologyState();
 
-    // LQR control: u = -K * x
+    double theta_meas     = m.pendulum_angle
+                          + noise_std_theta_ * normal_(rng_);
+    double theta_dot_meas = m.pendulum_angular_velocity
+                          + noise_std_theta_dot_ * normal_(rng_);
+
     double x[4] = { s.position[0], s.linear_velocity[0],
-                    m.pendulum_angle, m.pendulum_angular_velocity };
+                    theta_meas, theta_dot_meas };
     //double u = -(K_[0]*x[0] + K_[1]*x[1] + K_[2]*x[2] + K_[3]*x[3]);
     // Hand-tuned PD (temporary, until LQR is re-identified for the
     // MuJoCo distributed-mass model)

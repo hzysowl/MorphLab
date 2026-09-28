@@ -3,6 +3,7 @@
 #include <array>
 #include <memory>
 #include <string>
+#include <random>
 
 #include <rclcpp/rclcpp.hpp>
 
@@ -31,6 +32,12 @@ private:
 
     double physics_dt_{0.005};
     double initial_theta_{0.2};
+    // Sensor noise (set to 0 to disable)
+    double noise_std_theta_{0.0};
+    double noise_std_theta_dot_{0.0};
+
+    std::mt19937 rng_{42};
+    std::normal_distribution<double> normal_{0.0, 1.0};
 };
 
 }  // namespace morphflight_bridge
